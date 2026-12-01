@@ -32,7 +32,11 @@
             class="year-card"
           >
             <time :datetime="String(item.year)">{{ item.year }}</time>
-            <h2>{{ item.word }}</h2>
+            <h2>
+              <a v-if="item.link" :href="item.link">{{ item.word }}</a>
+              <template v-else>{{ item.word }}</template>
+            </h2>
+            <p v-if="item.meaning" class="word-meaning">{{ item.meaning }}</p>
             <p v-if="item.note" class="selection-note">{{ item.note }}</p>
           </article>
         </div>
@@ -49,29 +53,29 @@ import { createPageSeoHead } from '~/utils/pageSeo'
 const searchQuery = ref('')
 
 const selections = [
-  { year: 2026, word: 'slopaganda', note: 'Low-quality AI-generated propaganda spread online' },
-  { year: 2025, word: 'rage bait' },
-  { year: 2024, word: 'brain rot' },
-  { year: 2023, word: 'rizz' },
-  { year: 2022, word: 'goblin mode' },
-  { year: 2021, word: 'vax' },
-  { year: 2020, word: 'No single word selected', note: 'Multiple words highlighted, including remotely, unmute, and systemic racism' },
-  { year: 2019, word: 'climate emergency' },
-  { year: 2018, word: 'toxic' },
-  { year: 2017, word: 'youthquake' },
-  { year: 2016, word: 'post-truth' },
-  { year: 2015, word: 'emoji' },
-  { year: 2014, word: 'vape' },
-  { year: 2013, word: 'selfie' },
-  { year: 2012, word: 'GIF / omnishambles', note: 'Separate U.S. and U.K. selections' },
-  { year: 2011, word: 'squeezed middle' },
-  { year: 2010, word: 'refudiate / big society', note: 'Separate U.S. and U.K. selections' },
-  { year: 2009, word: 'unfriend / simples', note: 'Separate U.S. and U.K. selections' },
-  { year: 2008, word: 'hypermiling / credit crunch', note: 'Separate U.S. and U.K. selections' },
-  { year: 2007, word: 'locavore / carbon footprint', note: 'Separate U.S. and U.K. selections' },
-  { year: 2006, word: 'carbon-neutral / bovvered', note: 'Separate U.S. and U.K. selections' },
-  { year: 2005, word: 'podcast / sudoku', note: 'Separate U.S. and U.K. selections' },
-  { year: 2004, word: 'chav' }
+  { year: 2026, word: 'slopaganda', meaning: 'Low-quality AI-generated propaganda spread online', link: 'https://wordsfromlife.com/words/slopaganda' },
+  { year: 2025, word: 'rage bait', meaning: 'Online content deliberately designed to provoke anger and increase engagement.' },
+  { year: 2024, word: 'brain rot', meaning: 'The perceived decline of mental or intellectual condition, often associated with excessive low-quality online content.' },
+  { year: 2023, word: 'rizz', meaning: 'Style, charm, or attractiveness—especially the ability to attract a romantic partner.' },
+  { year: 2022, word: 'goblin mode', meaning: 'A deliberately unpolished or self-indulgent way of behaving and rejecting social expectations.' },
+  { year: 2021, word: 'vax', meaning: 'A vaccine or the act of vaccinating, especially against COVID-19.' },
+  { year: 2020, word: 'No single word selected', meaning: 'Oxford highlighted the unusual breadth of language associated with 2020.', note: 'Remotely, unmute, and systemic racism were among the words spotlighted.' },
+  { year: 2019, word: 'climate emergency', meaning: 'A situation requiring urgent action to reduce or halt climate change and avoid dangerous environmental impacts.' },
+  { year: 2018, word: 'toxic', meaning: 'Poisonous or harmful; in 2018 it was also used broadly for damaging people, situations, and cultures.' },
+  { year: 2017, word: 'youthquake', meaning: 'A significant political or cultural change driven by the actions or influence of young people.' },
+  { year: 2016, word: 'post-truth', meaning: 'Relating to circumstances in which objective facts have less influence on public opinion than appeals to emotion or belief.' },
+  { year: 2015, word: 'emoji', meaning: 'A digital image or icon used in electronic communication to express an idea or emotion.' },
+  { year: 2014, word: 'vape', meaning: 'To inhale and exhale vapour produced by an electronic cigarette or similar device.' },
+  { year: 2013, word: 'selfie', meaning: 'A photograph that one has taken of oneself, usually shared on social media.' },
+  { year: 2012, word: 'GIF / omnishambles', meaning: 'GIF: a compressed digital image format. Omnishambles: a situation that is a complete and chaotic mess.', note: 'Separate U.S. and U.K. selections' },
+  { year: 2011, word: 'squeezed middle', meaning: 'Middle-income people who feel their living standards are declining while the cost of essentials rises.' },
+  { year: 2010, word: 'refudiate / big society', meaning: 'Refudiate: a blend of “refuse” and “repudiate.” Big Society: a political idea about transferring more public functions to communities.', note: 'Separate U.S. and U.K. selections' },
+  { year: 2009, word: 'unfriend / simples', meaning: 'Unfriend: to remove someone from a social-networking site’s list of friends. Simples: used as a humorous expression meaning “easy.”', note: 'Separate U.S. and U.K. selections' },
+  { year: 2008, word: 'hypermiling / credit crunch', meaning: 'Hypermiling: driving techniques used to maximize fuel efficiency. Credit crunch: a severe shortage of money or credit in the economy.', note: 'Separate U.S. and U.K. selections' },
+  { year: 2007, word: 'locavore / carbon footprint', meaning: 'Locavore: a person who mainly eats food produced locally. Carbon footprint: the total greenhouse-gas emissions associated with a person or activity.', note: 'Separate U.S. and U.K. selections' },
+  { year: 2006, word: 'carbon-neutral / bovvered', meaning: 'Carbon-neutral: making no net addition to atmospheric carbon dioxide. Bovvered: a dialect form of “bothered,” meaning concerned or troubled.', note: 'Separate U.S. and U.K. selections' },
+  { year: 2005, word: 'podcast / sudoku', meaning: 'Podcast: a digital audio programme available for downloading or streaming. Sudoku: a number puzzle based on placing digits in a grid.', note: 'Separate U.S. and U.K. selections' },
+  { year: 2004, word: 'chav', meaning: 'A derogatory British term for a person stereotyped as having low social status and poor taste.' }
 ]
 
 const filteredSelections = computed(() => {
@@ -79,7 +83,7 @@ const filteredSelections = computed(() => {
   if (!query) return selections
 
   return selections.filter(item =>
-    `${item.year} ${item.word} ${item.note || ''}`.toLowerCase().includes(query)
+    `${item.year} ${item.word} ${item.meaning || ''} ${item.note || ''}`.toLowerCase().includes(query)
   )
 })
 
@@ -174,6 +178,13 @@ useHead(createPageSeoHead({
   font-size: 1.45rem;
   line-height: 1.25;
   overflow-wrap: anywhere;
+}
+
+.word-meaning {
+  margin: 0.35rem 0 0;
+  color: #334155;
+  font-size: 0.92rem;
+  line-height: 1.45;
 }
 
 .selection-note {
