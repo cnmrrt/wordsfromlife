@@ -176,6 +176,9 @@
         <hr
           style="border-left:0;border-right:0;color:#d3d3d3 !important;border-bottom:0;border-style:solid;border-top-width:1px;margin:2rem 0;">
         <p><a href="/words/english-synonym-words" class="">English Synonym Words</a></p>
+        <hr
+          style="border-left:0;border-right:0;color:#d3d3d3 !important;border-bottom:0;border-style:solid;border-top-width:1px;margin:2rem 0;">
+        <p><a href="/words/oxford-word-of-the-year" class="">Oxford Word of the Year</a></p>
       </section>
       <!-- <section class="section">
         <h2 style="font-size: 40px; text-align: center; margin: 3rem 0 2rem 0">Words</h2>
