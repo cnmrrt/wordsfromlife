@@ -8,7 +8,7 @@
           <div
             v-for="item in authorsData"
             :key="item.id"
-            v-show="item.en_quotes !== '' && item.img != null"
+            v-show="item.en_quotes !== '' && item.img"
             class="demo"
           >
             <NuxtLink :to="`/authors/${item.id}-quotes`">
